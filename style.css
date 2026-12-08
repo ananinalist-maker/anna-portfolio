@@ -431,3 +431,9 @@ mark{background:linear-gradient(transparent 58%,rgba(225,154,114,.42) 58%,rgba(2
   .badge,.marquee__track,.live__dot::after{animation:none}
   .reveal{opacity:1;transform:none}
 }
+
+/* Плавающая кнопка WhatsApp */
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:60;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#25D366;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.22);transition:transform .2s}
+.wa-float:hover{transform:scale(1.07)}
+@media (max-width:720px){.wa-float{right:14px;bottom:14px;width:52px;height:52px}}
+.contact .btn--big{margin:6px}
