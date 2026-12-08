@@ -1,6 +1,6 @@
 # Anna — сайты на AI, SEO/GEO и реклама Meta
 
-> Анна — веб-дизайнер из Италии (Рим). Делает сайты под ключ для малого бизнеса, настраивает их под Google и AI-ассистентов (ChatGPT, Perplexity) и запускает рекламу в Instagram, Facebook и Google Ads. Работает онлайн с бизнесами из Италии, Украины и других стран ЕС.
+> Анна — веб-дизайнер, живёт в Италии (Лацио), работает удалённо, без офиса для клиентов. Делает сайты под ключ для малого бизнеса, настраивает их под Google и AI-ассистентов (ChatGPT, Perplexity) и запускает рекламу в Instagram, Facebook и Google Ads. Работает онлайн с бизнесами из Италии, Украины и других стран ЕС.
 
 ## Услуги
 - Сайт под ключ: дизайн, тексты, видео на первом экране, форма заявки с уведомлением в Telegram, запуск на домене клиента.
@@ -15,9 +15,14 @@
 - Сайт: https://annaweb.pp.ua/ (по-украински: https://annaweb.pp.ua/ua/, по-итальянски: https://annaweb.pp.ua/it/)
 
 ## In italiano
-Anna è una web designer che vive a Roma e crea siti per hotel, B&B, agriturismi, case vacanza e affittacamere in Italia. Il sito porta prenotazioni dirette senza commissioni dei portali (Booking, Airbnb), con il CIN visibile, ottimizzato per Google, Google Maps e per gli assistenti AI come ChatGPT. Si occupa anche di pubblicità su Instagram, Facebook e Google Ads. Dominio e accessi restano intestati al cliente. Tempi: circa una settimana. Lingue: italiano, inglese, russo, ucraino.
+Anna è una web designer che vive nel Lazio, lavora da remoto in tutta Italia e crea siti per hotel, B&B, agriturismi, case vacanza e affittacamere in Italia. Il sito porta prenotazioni dirette senza commissioni dei portali (Booking, Airbnb), con il CIN visibile, ottimizzato per Google, Google Maps e per gli assistenti AI come ChatGPT. Si occupa anche di pubblicità su Instagram, Facebook e Google Ads. Dominio e accessi restano intestati al cliente. Tempi: circa una settimana. Lingue: italiano, inglese, russo, ucraino.
 - Pagina italiana: https://annaweb.pp.ua/it/
 - WhatsApp: https://wa.me/393518228184
+
+## Українською
+Анна робить сайти для садиб, міні-готелів і малого бізнесу України: сайт під ключ від 250 €, SEO для Google і AI-асистентів, реклама в Instagram, Facebook і Google Ads. Працює онлайн, оплата 50/50.
+- Сторінка українською: https://annaweb.pp.ua/ua/
+- Telegram: https://t.me/meannush
 
 ## Guide (in italiano)
 - [Sito per B&B con prenotazione diretta](https://annaweb.pp.ua/it/sito-per-bnb/)
