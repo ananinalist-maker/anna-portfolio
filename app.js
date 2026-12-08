@@ -1,6 +1,23 @@
 (() => {
   'use strict';
 
+  // ---------- Язык: /it/ — итальянская версия, ассеты лежат уровнем выше ----------
+  const IT = document.documentElement.lang === 'it';
+  const R = IT ? '../' : '';
+  const LOCALE = IT ? 'it-IT' : 'ru-RU';
+  const CASES_IT = {
+    ruteniya: ['Ruteniya', 'Mini-hotel con piscina · Ucraina', 'Sito in stile «Forest»: verde scuro, video vivo della piscina, prenotazione già dalla prima schermata.', ['Design', 'Video hero', 'Prenotazioni']],
+    horianka: ['Horianka', 'Agriturismo nei Carpazi · sito online', 'Sito per una struttura di famiglia: video in apertura, camere, modulo di prenotazione senza intermediari. Gli ospiti scrivono direttamente.', ['Sito chiavi in mano', 'SEO', 'Prenotazioni']],
+    forel: ['Karpatska Forel', 'Hotel e allevamento di trote · sito online', 'Un sito grande con camere, piscina, ristorante e pesca. Richiesta online e una pagina dedicata per ogni servizio.', ['Sito chiavi in mano', 'SEO', 'Richieste']],
+    geolog: ['Heolog', 'Hotel vicino alla stazione · Stryj · sito online', 'Sito per un hotel vicino alla stazione: camere, cucina, recensioni degli ospiti parola per parola e richiesta diretta, senza Booking.', ['Sito chiavi in mano', 'SEO', 'Richieste']],
+    grand: ['Grand Hotel', 'Hotel in città · Mohyliv-Podilskyi · sito online', 'Sito per un hotel di città: camere con prezzi, come arrivare dalla stazione, prenotazione diretta senza commissioni Booking.', ['Sito chiavi in mano', 'SEO', 'Prenotazioni']],
+    tpark: ['Salone Tesla', 'Vendita auto · Kyiv', 'Auto 3D in apertura, auto disponibili con prezzi e un quiz che consiglia il modello e raccoglie la richiesta.', ['3D', 'Quiz', 'Richieste']],
+    abiturient: ['Abiturient', 'Centro di ripetizioni · Vynnyky', 'Prima schermata animata come un cartone, tabellone dei punteggi, corsi, viaggi degli studenti in Europa e recensioni.', ['Formazione', 'Video hero', 'Animazione']],
+    kotly: ['maxiterm T5', 'Landing page di caldaie a legna', 'Landing per due modelli: schede prodotto, consegna e pagamento, richieste subito su Telegram.', ['Landing', 'Prodotti', 'Telegram']],
+    kios: ['KIOS Sutri', 'Negozio online di abbigliamento · Italia', 'Prima schermata a passerella: i look del negozio avanzano dal fondo, accanto i capi con prezzi e il pulsante «aggiungi al carrello». Taglie dalla 38 alla 52.', ['E-commerce', 'Passerella look', 'Carrello']],
+    tuttofare: ['Tuttofare', 'Ristrutturazioni chiavi in mano a Roma · sito online', 'Sito in italiano per un\'impresa di ristrutturazioni: servizi, lavori, blog. SEO per Google e per la ricerca con AI.', ['Sito', 'SEO', 'Blog']]
+  };
+
   // ---------- Кейсы ----------
   const CASES = [
     { title: 'Рутенія', type: 'Мини-отель с бассейном',
@@ -33,18 +50,22 @@
     { title: 'Tuttofare', type: 'Ремонт под ключ в Риме · живой сайт',
       desc: 'Сайт на итальянском для ремонтной компании: услуги, работы, блог. SEO под Google и AI-поиск.',
       tags: ['Сайт', 'SEO', 'Блог'], v: 'tuttofare' }
-  ].map(c => ({ ...c, video: `assets/video/case-${c.v}.mp4`, poster: `assets/video/case-${c.v}.jpg` }));
+  ].map(c => {
+    const t = IT && CASES_IT[c.v];
+    const it = t ? { title: t[0], type: t[1], desc: t[2], tags: t[3] } : {};
+    return { ...c, ...it, video: `${R}assets/video/case-${c.v}.mp4`, poster: `${R}assets/video/case-${c.v}.jpg` };
+  });
 
   // ---------- Две сцены: горизонтальная (компьютер) и вертикальная (телефон) ----------
   // Переход идёт по скроллу (метод Apple, скилл stopscroll-hero): кадры webp рисуются на canvas.
   const MOBILE = matchMedia('(max-width:820px)').matches;
   const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const CONF = MOBILE ? {
-    w: 720, h: 1280, dir: 'assets/frames-m', total: 96, end: 'assets/img/end-m.jpg',
+    w: 720, h: 1280, dir: R + 'assets/frames-m', total: 96, end: R + 'assets/img/end-m.jpg',
     quad: [[-2, 395], [722, 397], [722, 867], [-2, 863]], sw: 1120, sh: 720,   // экран в последнем кадре
     focusStart: [0.6, 0.5], focusEnd: [0.5, 0.5]
   } : {
-    w: 1280, h: 720, dir: 'assets/frames', total: 120, end: 'assets/img/end-frame.jpg',
+    w: 1280, h: 720, dir: R + 'assets/frames', total: 120, end: R + 'assets/img/end-frame.jpg',
     quad: [[177, 125], [1107, 127], [1109, 671], [173, 669]], sw: 1280, sh: 744,
     focusStart: [0.62, 0.42], focusEnd: [0.5, 0.5]
   };
@@ -57,7 +78,7 @@
   seq.width = CONF.w; seq.height = CONF.h;
   screen.style.width = CONF.sw + 'px'; screen.style.height = CONF.sh + 'px';
   $('endImg').src = CONF.end;
-  $('cutImg').src = MOBILE ? 'assets/img/cut-m.webp' : 'assets/img/cut-d.webp';
+  $('cutImg').src = R + (MOBILE ? 'assets/img/cut-m.webp' : 'assets/img/cut-d.webp');
   const ctx = seq.getContext('2d');
 
   let state = '', caseIdx = 0, focus = CONF.focusStart.slice(), busy = false, prog = 0;
@@ -95,7 +116,7 @@
   }
   // углы экрана в каждом кадре наезда (_src/v3_quads_track.py): сайт стоит на экране уже в движении
   let QUADS = [];
-  fetch(MOBILE ? 'assets/quads-m.json' : 'assets/quads.json').then(r => r.json()).then(q => { QUADS = q; drawn = -1; }).catch(() => {});
+  fetch(R + (MOBILE ? 'assets/quads-m.json' : 'assets/quads.json')).then(r => r.json()).then(q => { QUADS = q; drawn = -1; }).catch(() => {});
   const RECT = [[0, 0], [CONF.sw, 0], [CONF.sw, CONF.sh], [0, CONF.sh]];
   let screenOn = false, past = false;
   function placeScreen(k) {
@@ -255,8 +276,8 @@
   const forced = new URLSearchParams(location.search).get('tkp');
 
   // ---------- Живые часы: Рим и время посетителя ----------
-  const romeFmt = new Intl.DateTimeFormat('ru-RU', { timeZone: 'Europe/Rome', hour: '2-digit', minute: '2-digit', second: '2-digit' });
-  const localFmt = new Intl.DateTimeFormat('ru-RU', { hour: '2-digit', minute: '2-digit' });
+  const romeFmt = new Intl.DateTimeFormat(LOCALE, { timeZone: 'Europe/Rome', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  const localFmt = new Intl.DateTimeFormat(LOCALE, { hour: '2-digit', minute: '2-digit' });
   const dayItems = [...document.querySelectorAll('#dayList li')];
   function tick() {
     const d = new Date();
