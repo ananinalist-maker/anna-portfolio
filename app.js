@@ -94,14 +94,16 @@
   $('cutImg').src = R + (MOBILE ? 'assets/img/cut-m.webp' : 'assets/img/cut-d.webp');
   const ctx = seq.getContext('2d');
 
-  let state = '', caseIdx = 0, focus = CONF.focusStart.slice(), busy = false, prog = 0;
+  let state = '', caseIdx = 0, focus = CONF.focusStart.slice(), busy = false, prog = 0, fitK = 0;
 
   // ---------- Обрезка сцены как cover с точкой фокуса ----------
   function fitScene() {
     const vw = innerWidth, vh = innerHeight;
-    const s = Math.max(vw / CONF.w, vh / CONF.h);
+    let s = Math.max(vw / CONF.w, vh / CONF.h);
+    // телефон: к концу наезда сцена ужимается до ширины экрана, чтобы сайт на ноутбуке был виден целиком, без обрезки по бокам
+    if (MOBILE) { const fitW = vw / CONF.w; s = s + (fitW - s) * fitK; }
     const w = CONF.w * s, h = CONF.h * s;
-    const x = Math.min(0, Math.max(vw - w, vw / 2 - focus[0] * w));
+    const x = w < vw ? (vw - w) / 2 : Math.min(0, Math.max(vw - w, vw / 2 - focus[0] * w));
     const y = Math.min(0, Math.max(vh - h, vh / 2 - focus[1] * h));
     scene.style.transform = `translate(${x}px,${y}px) scale(${s})`;
   }
@@ -247,6 +249,8 @@
     want = Math.min(CONF.total - 1, Math.round(prog * (CONF.total - 1)));
     const e = ease(prog);
     focus = [0, 1].map(k => CONF.focusStart[k] + (CONF.focusEnd[k] - CONF.focusStart[k]) * e);
+    fitK = Math.max(0, Math.min(1, (prog - 0.55) / 0.4));
+    if (MOBILE) scene.style.setProperty('--fit', fitK.toFixed(3));
     fitScene();
     setState(prog < 0.015 ? 'hero' : prog < 0.94 ? 'playing' : 'cases');
     // кейсы закреплены, пока идёт блок удержания; дальше видео на паузе
