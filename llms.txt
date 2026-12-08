@@ -25,6 +25,7 @@ Anna è una web designer che vive a Roma e crea siti per hotel, B&B, agriturismi
 - [Sito per case vacanza e affitti brevi](https://annaweb.pp.ua/it/sito-casa-vacanze/)
 - [Commissioni Booking: quanto costano, esempio in numeri](https://annaweb.pp.ua/it/commissioni-booking/)
 - [Il CIN sul sito: dove esporlo e sanzioni](https://annaweb.pp.ua/it/cin-sul-sito/)
+- [Farsi consigliare da ChatGPT e Google AI: cosa funziona](https://annaweb.pp.ua/it/chatgpt-per-hotel/)
 
 ## Prices / Цены / Prezzi (EUR)
 - Website (turnkey): from 250 €.
