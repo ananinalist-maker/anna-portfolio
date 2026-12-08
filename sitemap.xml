@@ -4,6 +4,7 @@
     <loc>https://annaweb.pp.ua/</loc>
     <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://annaweb.pp.ua/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://annaweb.pp.ua/ua/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://annaweb.pp.ua/it/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://annaweb.pp.ua/"/>
   </url>
@@ -11,6 +12,15 @@
     <loc>https://annaweb.pp.ua/it/</loc>
     <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://annaweb.pp.ua/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://annaweb.pp.ua/ua/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://annaweb.pp.ua/it/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://annaweb.pp.ua/"/>
+  </url>
+  <url>
+    <loc>https://annaweb.pp.ua/ua/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://annaweb.pp.ua/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://annaweb.pp.ua/ua/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://annaweb.pp.ua/it/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://annaweb.pp.ua/"/>
   </url>
