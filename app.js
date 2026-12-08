@@ -74,11 +74,11 @@
   const MOBILE = matchMedia('(max-width:820px)').matches;
   const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const CONF = MOBILE ? {
-    w: 720, h: 1280, dir: R + 'assets/frames-m', total: 96, end: R + 'assets/img/end-m.jpg',
+    w: 720, h: 1280, dir: R + 'assets/frames-m', first: 11, total: 85, end: R + 'assets/img/end-m.jpg',   // первые 11 кадров пропущены: там прищур, с 12-го глаза открыты
     quad: [[-2, 395], [722, 397], [722, 867], [-2, 863]], sw: 1120, sh: 720,   // экран в последнем кадре
     focusStart: [0.6, 0.5], focusEnd: [0.5, 0.5]
   } : {
-    w: 1280, h: 720, dir: R + 'assets/frames', total: 120, end: R + 'assets/img/end-frame.jpg',
+    w: 1280, h: 720, dir: R + 'assets/frames', first: 0, total: 120, end: R + 'assets/img/end-frame.jpg',
     quad: [[177, 125], [1107, 127], [1109, 671], [173, 669]], sw: 1280, sh: 744,
     focusStart: [0.62, 0.42], focusEnd: [0.5, 0.5]
   };
@@ -133,7 +133,7 @@
   const RECT = [[0, 0], [CONF.sw, 0], [CONF.sw, CONF.sh], [0, CONF.sh]];
   let screenOn = false, past = false;
   function placeScreen(k) {
-    const q = QUADS[k];
+    const q = QUADS[k + CONF.first];
     if (q) screen.style.transform = 'matrix3d(' + homography(RECT, q).join(',') + ')';
     if (!!q !== screenOn) { screenOn = !!q; body.classList.toggle('screen-on', screenOn); }
     syncVideo();
@@ -146,7 +146,7 @@
   // ---------- Кадры перехода: грузим батчами, рисуем только при смене ----------
   const frames = new Array(CONF.total);
   let want = 0, drawn = -1, loaded = 0;
-  const url = i => `${CONF.dir}/f_${String(i + 1).padStart(4, '0')}.webp`;
+  const url = i => `${CONF.dir}/f_${String(i + 1 + CONF.first).padStart(4, '0')}.webp`;
   function nearest(i) {                       // нужного кадра ещё нет — берём ближайший готовый
     for (let d = 0; d < CONF.total; d++) {
       if (frames[i - d]) return i - d;
@@ -175,8 +175,8 @@
     await loadFrame(0); draw();
     const order = [CONF.total - 1];            // сначала последний кадр, потом по порядку
     for (let i = 1; i < CONF.total - 1; i++) order.push(i);
-    for (let i = 0; i < order.length; i += 12) {
-      await Promise.all(order.slice(i, i + 12).map(loadFrame));
+    for (let i = 0; i < order.length; i += 24) {
+      await Promise.all(order.slice(i, i + 24).map(loadFrame));
       bar.style.setProperty('--p', (loaded / CONF.total).toFixed(3));
     }
     bar.classList.add('done');
