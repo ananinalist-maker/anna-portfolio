@@ -40,3 +40,16 @@
   new ResizeObserver(later).observe(document.body);
   draw();
 })();
+
+// Статуя в подвале чуть поворачивается, пока раздел проходит через экран
+(() => {
+  const st = document.querySelector('.statue img'); if (!st) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const sec = st.closest('section'); let raf = 0;
+  const upd = () => { raf = 0; const r = sec.getBoundingClientRect(), h = innerHeight;
+    const k = Math.min(1, Math.max(0, (h - r.top) / (h + r.height * .5)));
+    st.style.setProperty('--sr', (-16 + k * 26).toFixed(2) + 'deg');
+    st.style.setProperty('--sy', ((1 - k) * 40).toFixed(1) + 'px'); };
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
+  upd();
+})();
