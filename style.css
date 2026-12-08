@@ -50,6 +50,19 @@ p{text-wrap:pretty}
 .guide__grid b{display:block;font-family:var(--serif);font-size:26px;font-weight:600;line-height:1.1;margin-bottom:8px}
 .guide__grid span{font-size:15px;line-height:1.5;color:var(--text-soft)}
 @media (max-width:820px){.guide__grid{grid-template-columns:1fr}}
+.prices{background:var(--cream);padding:clamp(80px,13vh,140px) var(--pad)}
+.prices__grid{display:grid;grid-template-columns:1fr 1.35fr;gap:18px;max-width:1080px;margin:0 auto}
+.price{padding:34px 30px;border-radius:22px;background:var(--white)}
+.price h3{font-family:var(--serif);font-size:var(--fs-h3);font-weight:600;line-height:1.15;margin-bottom:10px}
+.price p{line-height:1.6;color:#4a3b31}
+.price__big{font-family:var(--serif);font-size:clamp(46px,5vw,64px);line-height:1;color:var(--terra-ink)!important;margin:6px 0 16px}
+.price__table{width:100%;border-collapse:collapse;margin:18px 0 14px;font-size:15.5px}
+.price__table th,.price__table td{text-align:left;padding:12px 4px;border-bottom:1px solid rgba(42,31,26,.14)}
+.price__table th{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.price__table td:last-child,.price__table th:last-child{text-align:right;font-weight:600;color:var(--espresso)}
+.price__note{font-size:14px;color:var(--text-soft)!important}
+.prices__cta{text-align:center;margin-top:34px}
+@media (max-width:820px){.prices__grid{grid-template-columns:1fr}}
 .faq details p{padding:0 0 26px;max-width:680px;line-height:var(--lh-text);color:var(--text-soft);text-wrap:pretty}
 
 /* ---------- Кнопки ---------- */
