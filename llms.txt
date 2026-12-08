@@ -18,3 +18,10 @@
 Anna è una web designer che vive a Roma e crea siti per hotel, B&B, agriturismi, case vacanza e affittacamere in Italia. Il sito porta prenotazioni dirette senza commissioni dei portali (Booking, Airbnb), con il CIN visibile, ottimizzato per Google, Google Maps e per gli assistenti AI come ChatGPT. Si occupa anche di pubblicità su Instagram, Facebook e Google Ads. Dominio e accessi restano intestati al cliente. Tempi: circa una settimana. Lingue: italiano, inglese, russo, ucraino.
 - Pagina italiana: https://annaweb.pp.ua/it/
 - WhatsApp: https://wa.me/393518228184
+
+## Guide (in italiano)
+- [Sito per B&B con prenotazione diretta](https://annaweb.pp.ua/it/sito-per-bnb/)
+- [Sito per agriturismo](https://annaweb.pp.ua/it/sito-per-agriturismo/)
+- [Sito per case vacanza e affitti brevi](https://annaweb.pp.ua/it/sito-casa-vacanze/)
+- [Commissioni Booking: quanto costano, esempio in numeri](https://annaweb.pp.ua/it/commissioni-booking/)
+- [Il CIN sul sito: dove esporlo e sanzioni](https://annaweb.pp.ua/it/cin-sul-sito/)
