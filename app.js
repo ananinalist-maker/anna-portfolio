@@ -382,3 +382,24 @@
   if (forced != null) requestAnimationFrame(() => window.scrollTo(0, scrub.offsetHeight * parseFloat(forced)));
   onScroll();
 })();
+
+// ---------- Мобильное меню и плавающая кнопка WhatsApp ----------
+(() => {
+  const btn = document.querySelector('.nav__burger');
+  const links = document.querySelector('.nav__links');
+  if (btn && links) {
+    const openLbl = btn.getAttribute('aria-label'), closeLbl = btn.dataset.closeLabel || openLbl;
+    const set = on => {
+      document.body.classList.toggle('menu-open', on);
+      btn.setAttribute('aria-expanded', on); btn.setAttribute('aria-label', on ? closeLbl : openLbl);
+    };
+    btn.addEventListener('click', () => set(!document.body.classList.contains('menu-open')));
+    links.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+    document.querySelector('.nav__logo')?.addEventListener('click', () => set(false));
+    addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+    matchMedia('(min-width:821px)').addEventListener('change', e => { if (e.matches) set(false); });
+  }
+  // на телефоне кнопка WhatsApp появляется после первого экрана, чтобы не закрывать кнопки hero
+  const wa = () => document.body.classList.toggle('wa-show', scrollY > innerHeight * 0.8);
+  addEventListener('scroll', wa, { passive: true }); wa();
+})();
