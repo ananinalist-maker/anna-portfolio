@@ -55,7 +55,8 @@
       document.body.appendChild(box);
     }
     box.hidden = false; document.body.classList.add('ck-open');
-    lift(); addEventListener('scroll', onMove, { passive: true }); addEventListener('resize', onMove);
+    lift(); [300, 900, 1800, 3000].forEach(function (t) { setTimeout(lift, t); });
+    addEventListener('scroll', onMove, { passive: true }); addEventListener('resize', onMove); addEventListener('load', onMove);
     if (focus) box.querySelector('.ck__b').focus();
   }
 
