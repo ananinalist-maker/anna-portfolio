@@ -252,9 +252,10 @@
     fitK = Math.max(0, Math.min(1, (prog - 0.55) / 0.4));
     if (MOBILE) scene.style.setProperty('--fit', fitK.toFixed(3));
     fitScene();
-    setState(prog < 0.015 ? 'hero' : prog < 0.94 ? 'playing' : 'cases');
     // кейсы закреплены, пока идёт блок удержания; дальше видео на паузе
     past = scrollY > track.offsetHeight - innerHeight * 0.2;
+    // после блока кейсов is-cases снимаем, иначе на телефоне пропадает WhatsApp
+    setState(prog < 0.015 ? 'hero' : prog < 0.94 ? 'playing' : past ? 'after' : 'cases');
     body.classList.toggle('scrolled', past);
     syncVideo();
   }
