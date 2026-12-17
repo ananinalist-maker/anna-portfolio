@@ -25,7 +25,20 @@
   }
 
   var box;
-  function close() { if (box) box.hidden = true; document.body.classList.remove('ck-open'); }
+  /* Баннер не закрывает кнопки первого экрана: если пересекается, поднимается над ними */
+  function lift() {
+    if (!box || box.hidden) return;
+    box.style.setProperty('--ck-lift', '0px');
+    var r = box.getBoundingClientRect(), top = Infinity;
+    document.querySelectorAll('.hero .btn').forEach(function (b) {
+      var q = b.getBoundingClientRect();
+      if (q.height && q.bottom > 0 && q.top < innerHeight && q.right > r.left && q.left < r.right && q.bottom > r.top && getComputedStyle(b).visibility !== 'hidden') top = Math.min(top, q.top);
+    });
+    if (top < Infinity && top < r.bottom) box.style.setProperty('--ck-lift', Math.round(r.bottom - top + 10) + 'px');
+  }
+  var raf = 0;
+  function onMove() { if (!raf) raf = requestAnimationFrame(function () { raf = 0; lift(); }); }
+  function close() { if (box) box.hidden = true; document.body.classList.remove('ck-open'); removeEventListener('scroll', onMove); removeEventListener('resize', onMove); }
   function choose(v) {
     set(v); close();
     if (v === 'granted') loadClarity();
@@ -42,6 +55,7 @@
       document.body.appendChild(box);
     }
     box.hidden = false; document.body.classList.add('ck-open');
+    lift(); addEventListener('scroll', onMove, { passive: true }); addEventListener('resize', onMove);
     if (focus) box.querySelector('.ck__b').focus();
   }
 
